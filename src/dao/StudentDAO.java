@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,8 +43,8 @@ public class StudentDAO {
 
             return students;
 
-        } catch (Exception e) {
-
+        } catch (SQLException e) {
+            System.out.println("[ERROR] Database operation failed!");
             e.printStackTrace();
 
             return students;
@@ -63,8 +64,8 @@ public class StudentDAO {
 
             System.out.println("\n[SUCCESS] Student deleted successfully!");
 
-        } catch (Exception e) {
-
+        } catch (SQLException e) {
+            System.out.println("[ERROR] Database operation failed!");
             e.printStackTrace();
         }
     }
@@ -82,10 +83,9 @@ public class StudentDAO {
 
             System.out.println("\n[SUCCESS] Student updated successfully!");
 
-        } catch (Exception e) {
-
+        } catch (SQLException e) {
+            System.out.println("[ERROR] Database operation failed!");
             e.printStackTrace();
-
         }
     }
 
@@ -103,8 +103,8 @@ public class StudentDAO {
 
             System.out.println("\n[SUCCESS] Student inserted successfully!");
 
-        } catch (Exception e) {
-
+        } catch (SQLException e) {
+            System.out.println("[ERROR] Database operation failed!");
             e.printStackTrace();
         }
     }
@@ -129,8 +129,8 @@ public class StudentDAO {
 
             }
 
-        } catch (Exception e) {
-
+        } catch (SQLException e) {
+            System.out.println("[ERROR] Database operation failed!");
             e.printStackTrace();
         }
 
