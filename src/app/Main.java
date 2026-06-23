@@ -1,16 +1,14 @@
 package app;
 
 import service.StudentService;
-import dao.StudentDAO;
 import model.Student;
+
 import java.util.Scanner;
 import java.util.List;
 
 public class Main {
 
     public static void main(String[] args) {
-
-        StudentDAO dao = new StudentDAO();
 
         StudentService service = new StudentService();
 
@@ -30,17 +28,24 @@ public class Main {
 
             System.out.print("\nChoice: ");
 
+            if (!scanner.hasNextInt()) {
+
+                System.out.println("\nInvalid input\n");
+
+                scanner.nextLine();
+
+                continue;
+            }
+
             option = scanner.nextInt();
 
             scanner.nextLine();
-
-            try {
 
                 switch (option) {
 
                     case 1:
 
-                        List<Student> students = dao.getAllStudents();
+                        List<Student> students = service.getAllStudents();
 
                         System.out.println("\n===== STUDENTS =====\n");
 
@@ -58,14 +63,38 @@ public class Main {
                     case 2:
 
                         System.out.println("Enter student ID: ");
+
+                        if (!scanner.hasNextInt()) {
+
+                            System.out.println("\nInvalid input\n");
+
+                            scanner.nextLine();
+
+                            break;
+                        }
+
                         int newId = scanner.nextInt();
+
                         scanner.nextLine();
+
 
                         System.out.println("Enter student name: ");
                         String name = scanner.nextLine();
 
                         System.out.println("Enter student age: ");
+
+                        if (!scanner.hasNextInt()) {
+
+                            System.out.println("\nInvalid input\n");
+
+                            scanner.nextLine();
+
+                            break;
+                        }
+
                         int age = scanner.nextInt();
+                        scanner.nextLine();
+
 
                         service.addStudent(newId, name, age);
 
@@ -74,10 +103,32 @@ public class Main {
                     case 3:
 
                         System.out.println("Enter student ID: ");
+
+                        if (!scanner.hasNextInt()) {
+
+                            System.out.println("\nInvalid input\n");
+
+                            scanner.nextLine();
+
+                            break;
+                        }
+
                         int updateId = scanner.nextInt();
+                        scanner.nextLine();
 
                         System.out.println("Enter new age: ");
+
+                        if (!scanner.hasNextInt()) {
+
+                            System.out.println("\nInvalid input\n");
+
+                            scanner.nextLine();
+
+                            break;
+                        }
+
                         int newAge = scanner.nextInt();
+                        scanner.nextLine();
 
                         service.updateStudentAge(updateId, newAge);
                         break;
@@ -85,7 +136,19 @@ public class Main {
                     case 4:
 
                         System.out.println("Enter student ID: ");
+
+                        if (!scanner.hasNextInt()) {
+
+                            System.out.println("\nInvalid input\n");
+
+                            scanner.nextLine();
+
+                            break;
+                        }
+
                         int deleteId = scanner.nextInt();
+
+                        scanner.nextLine();
 
                         service.deleteStudent(deleteId);
 
@@ -94,9 +157,21 @@ public class Main {
                     case 5:
 
                         System.out.println("Enter student ID: ");
+
+                        if (!scanner.hasNextInt()) {
+
+                            System.out.println("\nInvalid input\n");
+
+                            scanner.nextLine();
+
+                            break;
+                        }
+
                         int searchId = scanner.nextInt();
 
-                        Student student = dao.getStudentById(searchId);
+                        scanner.nextLine();
+
+                        Student student = service.getStudentById(searchId);
 
                         if (student != null) {
 
@@ -124,11 +199,6 @@ public class Main {
 
                 }
 
-            } catch (Exception e) {
-
-                System.out.println("[ERROR] Connection failed");
-                e.printStackTrace();
-            }
         } scanner.close();
     }
 }

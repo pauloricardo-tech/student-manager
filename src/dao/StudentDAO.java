@@ -18,22 +18,21 @@ public class StudentDAO {
 
         List<Student> students = new ArrayList<>();
 
-        try (Connection connection = DataBaseConnection.getConnection()) {
+        String sql = "SELECT * FROM students";
+
+        try (Connection connection = DataBaseConnection.getConnection();
 
             Statement statement = connection.createStatement();
 
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM students");
+            ResultSet resultSet = statement.executeQuery(sql)) {
 
             while (resultSet.next()) {
 
-                int studentId =
-                        resultSet.getInt("id");
+                int studentId = resultSet.getInt("id");
 
-                String studentName =
-                        resultSet.getString("name");
+                String studentName = resultSet.getString("name");
 
-                int studentAge =
-                        resultSet.getInt("age");
+                int studentAge = resultSet.getInt("age");
 
                 Student student = new Student(studentId, studentName, studentAge);
 
@@ -41,22 +40,21 @@ public class StudentDAO {
 
             }
 
-            return students;
-
         } catch (SQLException e) {
             System.out.println("[ERROR] Database operation failed!");
             e.printStackTrace();
-
-            return students;
-
         }
+
+        return students;
     }
 
     public void deleteStudent(int id) {
 
-        try (Connection connection = DataBaseConnection.getConnection()) {
+        String sql = "DELETE FROM students WHERE id = ?";
 
-            PreparedStatement statement = connection.prepareStatement("DELETE FROM students WHERE id = ?");
+        try (Connection connection = DataBaseConnection.getConnection();
+
+            PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, id);
 
@@ -72,9 +70,11 @@ public class StudentDAO {
 
     public void updateStudentAge(int id, int newAge) {
 
-        try (Connection connection = DataBaseConnection.getConnection()) {
+        String sql = "UPDATE students SET age = ? WHERE id = ?";
 
-            PreparedStatement statement = connection.prepareStatement("UPDATE students SET age = ? WHERE id = ?");
+        try (Connection connection = DataBaseConnection.getConnection();
+
+            PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, newAge);
             statement.setInt(2, id);
@@ -91,9 +91,11 @@ public class StudentDAO {
 
     public  void insertStudent(int id, String name, int age) {
 
-        try (Connection connection = DataBaseConnection.getConnection()) {
+        String sql = "INSERT INTO students (id, name, age) VALUES (?, ?, ?)";
 
-            PreparedStatement statement = connection.prepareStatement("INSERT INTO students (id, name, age) VALUES (?, ?, ?)");
+        try (Connection connection = DataBaseConnection.getConnection();
+
+            PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, id);
             statement.setString(2, name);
@@ -104,6 +106,7 @@ public class StudentDAO {
             System.out.println("\n[SUCCESS] Student inserted successfully!");
 
         } catch (SQLException e) {
+
             System.out.println("[ERROR] Database operation failed!");
             e.printStackTrace();
         }
@@ -111,22 +114,25 @@ public class StudentDAO {
 
     public Student getStudentById(int id) {
 
-        try (Connection connection = DataBaseConnection.getConnection()) {
+        String sql = "SELECT * FROM students WHERE id = ?";
 
-            PreparedStatement statement = connection.prepareStatement("SELECT * FROM students WHERE id = ?");
+        try (Connection connection = DataBaseConnection.getConnection();
+
+             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, id);
 
-            ResultSet resultSet = statement.executeQuery();
+            try (ResultSet resultSet = statement.executeQuery()) {
 
-            if (resultSet.next()) {
+                if (resultSet.next()) {
 
-                int studentId = resultSet.getInt("id");
-                String studentName = resultSet.getString("name");
-                int studentAge = resultSet.getInt("age");
+                    int studentId = resultSet.getInt("id");
+                    String studentName = resultSet.getString("name");
+                    int studentAge = resultSet.getInt("age");
 
-                return new Student(studentId, studentName, studentAge);
+                    return new Student(studentId, studentName, studentAge);
 
+                }
             }
 
         } catch (SQLException e) {

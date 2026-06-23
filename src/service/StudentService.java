@@ -3,9 +3,17 @@ package service;
 import dao.StudentDAO;
 import model.Student;
 
+import java.util.List;
+
 public class StudentService {
 
     private StudentDAO dao = new StudentDAO();
+
+    public List<Student> getAllStudents() {
+
+        return dao.getAllStudents();
+
+    }
 
     public void addStudent(int id,String name,int age) {
 
@@ -63,5 +71,10 @@ public class StudentService {
         }
 
         dao.deleteStudent(id);
+    }
+
+    public Student getStudentById(int id) {
+
+        return dao.getStudentById(id);
     }
 }
